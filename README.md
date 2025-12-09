@@ -57,28 +57,46 @@ This server exposes the following GitHub CLI functionality:
 
 ## Installation
 
-1. Install the MCP Python SDK:
+### From GitHub
+
 ```bash
-pip install mcp
+git clone https://github.com/munch-group/gh-mcp.git
+cd gh-mcp
+pip install -e .
 ```
 
-2. Ensure GitHub CLI is installed and authenticated:
+### Prerequisites
+
+- Python 3.10 or higher
+- GitHub CLI (`gh`) installed and authenticated
+  - Install: https://cli.github.com/
+  - Authenticate: `gh auth login`
+
+Verify GitHub CLI is authenticated:
 ```bash
 gh auth status
 ```
 
 ## Usage
 
-### With Claude Code
+### With Claude Desktop
 
-Add this server to your Claude Code configuration file (`.claude/config.json` or similar):
+```bash
+# After installing with pip
+claude mcp add gh gh-mcp-server
+
+# Or run directly
+claude mcp add gh python /path/to/gh-mcp/server.py
+```
+
+Or add manually to your Claude Desktop configuration:
 
 ```json
 {
   "mcpServers": {
     "gh": {
       "command": "python",
-      "args": ["/path/to/mcp-servers/gh-server/server.py"]
+      "args": ["/path/to/gh-mcp/server.py"]
     }
   }
 }
